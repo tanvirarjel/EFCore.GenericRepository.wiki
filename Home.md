@@ -42,7 +42,7 @@ Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto
    Id = e.Id,
    Name = e.Name 
 };
-var projectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(selectExpression);
+var projectedList = await _repository.GetListAsync<Employee, EmployeeDto>(selectExpression);
 ```
 
  #### 5. To get filtered projected entity list:
@@ -53,7 +53,7 @@ Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto
    Id = e.Id,
    Name = e.Name 
 };
-var filteredProjectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(e => e.IsActive, selectExpression);
+var filteredProjectedList = await _repository.GetListAsync<Employee, EmployeeDto>(e => e.IsActive, selectExpression);
 ```
 
  #### 6. To get the projected entity list by `Specification<T>`:
@@ -71,7 +71,7 @@ Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto
    Id = e.Id,
    Name = e.Name 
 };
-var projectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(specification, selectExpression);
+var projectedList = await _repository.GetListAsync<Employee, EmployeeDto>(specification, selectExpression);
 ```
 
 #### 7. To get an entity by Id (primary key):
@@ -86,7 +86,7 @@ Employee noTrackedEmployee = await _repository.GetByIdAsync<Employee>(1, true);
 
 ```C#
 Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedEntity = await _repository.GetProjectedByIdAsync<Employee, object>(1, selectExpression);
+var projectedEntity = await _repository.GetByIdAsync<Employee, object>(1, selectExpression);
 ```
 
 #### 9. To get a single entity by any condition/filter:
@@ -114,7 +114,7 @@ Employee noTrackedEmployee = await _repository.GetAsync<Employee>(specification,
 
 ```C#
 Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedEntity = await _repository.GetProjectedAsync<Employee, object>(e => e.EmployeeName == "Tanvir", selectExpression);
+var projectedEntity = await _repository.GetAsync<Employee, object>(e => e.EmployeeName == "Tanvir", selectExpression);
 ```
     
 #### 12. To get a single projected entity by `Specification<T>`:
@@ -126,7 +126,7 @@ specification.Includes = sp => sp.Include(e => e.Department);
 specification.OrderBy = sp => sp.OrderBy(e => e.Salary);
 
 Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedEntity = await _repository.GetProjectedAsync<Employee, object>(specification, selectExpression);
+var projectedEntity = await _repository.GetAsync<Employee, object>(specification, selectExpression);
 ```
 
 #### 13. To check if an entity exists:
