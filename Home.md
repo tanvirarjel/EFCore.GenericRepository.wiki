@@ -164,7 +164,7 @@ Employee employeeToBeCreated = new Employee()
    ..........
 }
 
-await _repository.InsertAsync<Employee>(employeeToBeCreated);
+await _repository.InsertAsync(employeeToBeCreated);
 ```
     
 #### 2. To create or insert a collection of new entities:
@@ -176,7 +176,7 @@ List<Employee> employeesToBeCreated = new List<Employee>()
    new Employee(){},
 }
 
-await _repository.InsertAsync<Employee>(employeesToBeCreated);
+await _repository.InsertAsync(employeesToBeCreated);
 ```
 
 #### 3. To update or modify an entity:
@@ -189,7 +189,7 @@ Employee employeeToBeUpdated = new Employee()
    ..........
 }
 
-await _repository.UpdateAsync<Employee>(employeeToBeUpdated);
+await _repository.UpdateAsync(employeeToBeUpdated);
 ```
 
 #### 4. To update or modify the collection of entities:
@@ -201,7 +201,7 @@ List<Employee> employeesToBeUpdated = new List<Employee>()
    new Employee(){},
 }
 
-await _repository.UpdateAsync<Employee>(employeesToBeUpdated);
+await _repository.UpdateAsync(employeesToBeUpdated);
 ```
 
 #### 5. To delete an entity:
@@ -214,7 +214,7 @@ Employee employeeToBeDeleted = new Employee()
    ..........
 }
 
-await _repository.DeleteAsync<Employee>(employeeToBeDeleted);
+await _repository.DeleteAsync(employeeToBeDeleted);
 ```
 
 #### 6. To delete a collection of entities:
@@ -226,6 +226,6 @@ List<Employee> employeesToBeDeleted = new List<Employee>()
    new Employee(){},
 }
 
-await _repository.DeleteAsync<Employee>(employeesToBeDeleted);
+await _repository.DeleteAsync(employeesToBeDeleted);
 ```
 
