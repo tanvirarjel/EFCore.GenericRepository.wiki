@@ -1,6 +1,6 @@
 # Welcome to the EFCore.GenericRepository wiki!
 
-## Usage Guidelines:
+## Usage Guidelines: Queries
 
 #### 1. To get all the data:
 
@@ -122,8 +122,19 @@ var projectedEntity = await _repository.GetProjectedAsync<Employee, object>(spec
 ```C#
 bool isExists = await _repository.ExistsAsync<Employee>(e => e.EmployeeName == "Tanvir");
 ```
+#### 14. To get the count of entities with or without condition:
 
-#### 14. To create or insert a new entity:
+```C#
+int count =   await _repository.GetCountAsync<Employee>(); // Count of all
+int count =   await _repository.GetCountAsync<Employee>(e => e.EmployeeName = "Tanvir"); // Count with specified condtion
+
+long longCount =   await _repository.GetLongCountAsync<Employee>(); // Long count of all
+long longCount =   await _repository.GetLongCountAsync<Employee>(e => e.EmployeeName = "Tanvir"); // Long count with specified condtion
+```
+
+## Usage Guidelines: Commands
+
+#### 1. To create or insert a new entity:
 
 ```C#
 Employee employeeToBeCreated = new Employee()
@@ -135,7 +146,7 @@ Employee employeeToBeCreated = new Employee()
 await _repository.InsertAsync<Employee>(employeeToBeCreated);
 ```
     
-#### 15. To create or insert a collection of new entities:
+#### 2. To create or insert a collection of new entities:
 
 ```C#
 List<Employee> employeesToBeCreated = new List<Employee>()
@@ -147,7 +158,7 @@ List<Employee> employeesToBeCreated = new List<Employee>()
 await _repository.InsertAsync<Employee>(employeesToBeCreated);
 ```
 
-#### 16. To update or modify an entity:
+#### 3. To update or modify an entity:
 
 ```C#
 Employee employeeToBeUpdated = new Employee()
@@ -160,7 +171,7 @@ Employee employeeToBeUpdated = new Employee()
 await _repository.UpdateAsync<Employee>(employeeToBeUpdated);
 ```
 
-#### 17. To update or modify the collection of entities:
+#### 4. To update or modify the collection of entities:
 
 ```C#
 List<Employee> employeesToBeUpdated = new List<Employee>()
@@ -172,7 +183,7 @@ List<Employee> employeesToBeUpdated = new List<Employee>()
 await _repository.UpdateAsync<Employee>(employeesToBeUpdated);
 ```
 
-#### 18. To delete an entity:
+#### 5. To delete an entity:
 
 ```C#
 Employee employeeToBeDeleted = new Employee()
@@ -185,7 +196,7 @@ Employee employeeToBeDeleted = new Employee()
 await _repository.DeleteAsync<Employee>(employeeToBeDeleted);
 ```
 
-#### 19. To delete a collection of entities:
+#### 6. To delete a collection of entities:
 
 ```C#
 List<Employee> employeesToBeDeleted = new List<Employee>()
@@ -195,15 +206,5 @@ List<Employee> employeesToBeDeleted = new List<Employee>()
 }
 
 await _repository.DeleteAsync<Employee>(employeesToBeDeleted);
-```
-
-#### 20. To get the count of entities with or without condition:
-
-```C#
-int count =   await _repository.GetCountAsync<Employee>(); // Count of all
-int count =   await _repository.GetCountAsync<Employee>(e => e.EmployeeName = "Tanvir"); // Count with specified condtion
-
-long longCount =   await _repository.GetLongCountAsync<Employee>(); // Long count of all
-long longCount =   await _repository.GetLongCountAsync<Employee>(e => e.EmployeeName = "Tanvir"); // Long count with specified condtion
 ```
 
