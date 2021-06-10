@@ -37,29 +37,41 @@ List<Employee> noTrackedEmployeeList = await _repository.GetListAsync<Employee>(
  #### 4. To get the projected entity list:
 
 ```C#
-Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedList = await _repository.GetProjectedListAsync<Employee, object>(selectExpression);
+Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto 
+{
+   Id = e.Id,
+   Name = e.Name 
+};
+var projectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(selectExpression);
 ```
 
  #### 5. To get filtered projected entity list:
 
 ```C#
-Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var filteredProjectedList = await _repository.GetProjectedListAsync<Employee, object>(e => e.IsActive, selectExpression);
+Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto 
+{
+   Id = e.Id,
+   Name = e.Name 
+};
+var filteredProjectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(e => e.IsActive, selectExpression);
 ```
 
  #### 6. To get the projected entity list by `Specification<T>`:
 
 ```C#
 Specification<Employee> specification = new Specification<Employee>();
-specification.Conditions.Add(e => e.EmployeeName.Contains("Tanvir"));
+specification.Conditions.Add(e => e.Name.Contains("Tanvir"));
 specification.Includes = ep => ep.Include(e => e.Department);
-specification.OrderBy = sp => sp.OrderBy(e => e.EmployeeName).ThenBy(e => e.DepartmentName);
+specification.OrderBy = sp => sp.OrderBy(e => e.Name).ThenBy(e => e.DepartmentName);
 specification.Skip = 0;
 specification.Take = 10;
 
-Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedList = await _repository.GetProjectedListAsync<Employee, object>(specification, selectExpression);
+Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto 
+{
+   Id = e.Id,
+   Name = e.Name 
+};
+var projectedList = await _repository.GetProjectedListAsync<Employee, EmployeeDto>(specification, selectExpression);
 ```
 
 #### 7. To get an entity by Id (primary key):
