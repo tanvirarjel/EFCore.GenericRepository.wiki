@@ -13,19 +13,20 @@ var noTrackedEmployeeList = await _repository.GetListAsync<Employee>(asNoTrackin
 #### 2. To get a filtered list of data:
 
 ```C#
-var employeeList =  await _repository.GetListAsync<Employee>(e => e.EmployeeName.Contains("Tanvir") && e.DepartmentName == "Software");
+var employeeList =  await _repository
+                            .GetListAsync<Employee>(e => e.Name.Contains("Tanvir") && e.DepartmentName == "Software");
 
 var noTrackedEmployeeList = await _repository
-                            .GetListAsync<Employee>(e => e.EmployeeName.Contains("Tanvir") && e.DepartmentName == "Software", asNoTracking: true);
+                            .GetListAsync<Employee>(e => e.Name.Contains("Tanvir") && e.DepartmentName == "Software", asNoTracking: true);
 ```
 
 #### 3. To get a list of data by Specification<T>:
 
 ```C#
 Specification<Employee> specification = new Specification<Employee>();
-specification.Conditions.Add(e => e.EmployeeName.Contains("Tanvir"));
+specification.Conditions.Add(e => e.Name.Contains("Tanvir"));
 specification.Includes = ep => ep.Include(e => e.Department);
-specification.OrderBy = sp => sp.OrderBy(e => e.EmployeeName).ThenBy(e => e.DepartmentName);
+specification.OrderBy = sp => sp.OrderBy(e => e.Name).ThenBy(e => e.DepartmentName);
 specification.Skip = 0;
 specification.Take = 10;
 
@@ -85,23 +86,27 @@ Employee noTrackedEmployee = await _repository.GetByIdAsync<Employee>(1, true);
 #### 8. To get a projected entity by Id (primary key):
 
 ```C#
-Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedEntity = await _repository.GetByIdAsync<Employee, object>(1, selectExpression);
+Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto 
+{
+   Id = e.Id,
+   Name = e.Name
+};
+var projectedEntity = await _repository.GetByIdAsync<Employee, EmployeeDto>(1, selectExpression);
 ```
 
 #### 9. To get a single entity by any condition/filter:
 
 ```C#
-Employee employee = await _repository.GetAsync<Employee>(e => e.EmployeeName == "Tanvir");
+Employee employee = await _repository.GetAsync<Employee>(e => e.Name == "Tanvir");
 
-Employee noTrackedEmployee = await _repository.GetAsync<Employee>(e => e.EmployeeName == "Tanvir", true);
+Employee noTrackedEmployee = await _repository.GetAsync<Employee>(e => e.Name == "Tanvir", true);
 ```
     
 #### 10. To get a single entity by `Specification<T>`:
 
 ```C#
 Specification<Employee> specification = new Specification<Employee>();
-specification.Conditions.Add(e => e.EmployeeName == "Tanvir");
+specification.Conditions.Add(e => e.Name == "Tanvir");
 specification.Includes = sp => sp.Include(e => e.Department);
 specification.OrderBy = sp => sp.OrderBy(e => e.Salary);
 
@@ -113,15 +118,19 @@ Employee noTrackedEmployee = await _repository.GetAsync<Employee>(specification,
 #### 11. To get a single projected entity by any condition/filter:
 
 ```C#
-Expression<Func<Employee, object>> selectExpression = e => new { e.EmployeeId, e.EmployeeName };
-var projectedEntity = await _repository.GetAsync<Employee, object>(e => e.EmployeeName == "Tanvir", selectExpression);
+Expression<Func<Employee, EmployeeDto>> selectExpression = e => new EmployeeDto 
+{
+   Id = e.Id,
+   Name = e.Name
+};
+var projectedEntity = await _repository.GetAsync<Employee, EmployeeDto>(e => e.Name == "Tanvir", selectExpression);
 ```
     
 #### 12. To get a single projected entity by `Specification<T>`:
 
 ```C#
 Specification<Employee> specification = new Specification<Employee>();
-specification.Conditions.Add(e => e.EmployeeName == "Tanvir");
+specification.Conditions.Add(e => e.Name == "Tanvir");
 specification.Includes = sp => sp.Include(e => e.Department);
 specification.OrderBy = sp => sp.OrderBy(e => e.Salary);
 
